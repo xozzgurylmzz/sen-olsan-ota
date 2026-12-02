@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08070D">
+<meta name="robots" content="noindex, nofollow">
+<title>Sen Olsan? · Test kurulumu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #08070D; --midnight: #100D19; --surface: #171321; --edge: rgba(182,154,255,.22);
+    --lavender: #B69AFF; --lavender-light: #CDB9FF; --accent: #C6B3FF;
+    --text: #F5F2FC; --text2: #BCB5CB; --muted: #948EA8; --on-light: #190F2A; --warning: #F5C77E;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--ink); }
+  body {
+    margin: 0; min-height: 100svh; color: var(--text); background: var(--ink);
+    font: 400 16px/1.5 "Plus Jakarta Sans", -apple-system, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .room { position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(70% 38% at 72% 8%, rgba(118,70,232,.55), rgba(118,70,232,0) 70%),
+      radial-gradient(60% 34% at 4% 30%, rgba(59,44,131,.6), rgba(59,44,131,0) 70%),
+      radial-gradient(36% 18% at 50% 12%, rgba(182,154,255,.14), rgba(182,154,255,0) 70%),
+      linear-gradient(180deg, var(--midnight), var(--ink) 55%);
+  }
+  .halo { position: absolute; left: 50%; top: 13vh; width: min(92vw, 460px); aspect-ratio: 2.4;
+    transform: translateX(-50%) rotate(-14deg); }
+  .halo svg { width: 100%; height: 100%; overflow: visible; }
+  @media (prefers-reduced-motion: no-preference) {
+    .halo { animation: drift 22s ease-in-out infinite alternate; }
+    @keyframes drift { to { transform: translateX(-50%) rotate(-10deg) translateY(6px); } }
+  }
+  main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; min-height: 100svh;
+    padding: max(20px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; }
+  .wordmark { font-weight: 700; font-size: 18px; letter-spacing: -.01em; }
+  .wordmark b { color: var(--lavender); }
+  .spacer { flex: 1 0 30vh; }
+  h1 { font-weight: 700; font-size: clamp(30px, 8.6vw, 36px); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 12px; }
+  h1 span { color: var(--lavender); }
+  .lead { color: var(--text2); margin: 0 0 28px; }
+  .cta { display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px;
+    background: linear-gradient(180deg, #E4DAFF, var(--lavender-light)); color: var(--on-light);
+    font-weight: 700; font-size: 17px; text-decoration: none;
+    box-shadow: 0 10px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.6); }
+  .cta:active { transform: scale(.985); }
+  .cta:focus-visible { outline: 2px solid var(--lavender-light); outline-offset: 3px; }
+  .cta.off { background: var(--surface); color: var(--muted); box-shadow: none; border: 1px solid var(--edge); }
+  .warn { color: var(--warning); font-size: 14px; margin: 12px 0 0; }
+  .steps { margin: 32px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--edge); counter-reset: s; }
+  .steps li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 14px 0;
+    border-bottom: 1px solid var(--edge); color: var(--text2); font-size: 15px; }
+  .steps li::before { counter-increment: s; content: counter(s); width: 24px; height: 24px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--lavender-light); border: 1px solid var(--edge); }
+  .steps strong { color: var(--text); font-weight: 600; }
+  footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="room" aria-hidden="true">
+  <div class="halo">
+    <svg viewBox="0 0 240 100" fill="none">
+      <defs>
+        <linearGradient id="edge" x1="0" x2="1">
+          <stop offset="0" stop-color="#CDB9FF" stop-opacity=".15"/>
+          <stop offset=".55" stop-color="#FFFFFF"/>
+          <stop offset="1" stop-color="#B69AFF" stop-opacity=".2"/>
+        </linearGradient>
+      </defs>
+      <path d="M10 56 A110 42 0 1 1 196 82" stroke="#9866FF" stroke-opacity=".14" stroke-width="16" stroke-linecap="round"/>
+      <path d="M10 56 A110 42 0 1 1 196 82" stroke="#9866FF" stroke-opacity=".32" stroke-width="5" stroke-linecap="round"/>
+      <path d="M10 56 A110 42 0 1 1 196 82" stroke="url(#edge)" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M150 84 A82 30 0 0 0 214 40" stroke="#CDB9FF" stroke-opacity=".5" stroke-width=".9" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+<main>
+  <div class="wordmark">Sen Olsan<b>?</b></div>
+  <div class="spacer"></div>
+  <h1>Aynı durum.<br><span>Bambaşka kararlar.</span></h1>
+  <p class="lead">Bu sayfa yalnızca kayıtlı test iPhone’ları içindir. Kurulum birkaç saniye sürer.</p>
+  <a class="cta" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fxozzgurylmzz.github.io%2Fsen-olsan-ota%2Fmanifest.plist">iPhone’a yükle</a>
+  
+  <ol class="steps">
+    <li><span>Bu sayfayı iPhone’da <strong>Safari</strong> ile aç.</span></li>
+    <li><span><strong>iPhone’a yükle</strong> düğmesine dokun, ardından <strong>Yükle</strong>’yi onayla.</span></li>
+    <li><span>Uygulama ana ekrana iner. Kurulmazsa cihaz test listesine eklenmemiş olabilir.</span></li>
+  </ol>
+  <footer>Test sürümü 1.0.0 (1) · 02.12.2026 · Ad Hoc dağıtım</footer>
+</main>
+</body>
+</html>
